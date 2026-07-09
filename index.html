@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вечерний сеанс — что посмотреть сегодня</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Literata:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void:#14121c;
+    --bg-panel:#1e1a2b;
+    --bg-panel-light:#262138;
+    --accent-marquee:#e3a94c;
+    --accent-marquee-dim:#a87e3c;
+    --accent-velvet:#8a2a38;
+    --accent-velvet-light:#b23a4c;
+    --text-cream:#f2ead8;
+    --text-muted:#a79c8c;
+    --line:#3a3350;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg-void);
+    color:var(--text-cream);
+    font-family:'Literata', serif;
+    line-height:1.5;
+    min-height:100vh;
+  }
+  ::selection{background:var(--accent-marquee); color:var(--bg-void);}
+
+  .display{font-family:'Bebas Neue', sans-serif; letter-spacing:0.04em;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  /* ---------- Marquee border ---------- */
+  .marquee-frame{
+    border-top:3px solid var(--accent-marquee-dim);
+    border-bottom:3px solid var(--accent-marquee-dim);
+    background-image: radial-gradient(circle, var(--accent-marquee) 2px, transparent 2.5px);
+    background-size: 28px 100%;
+    background-position: 0 0, 0 100%;
+    background-repeat: repeat-x;
+    padding:3px 0;
+  }
+  .marquee-frame .bulbs{
+    display:flex;
+    justify-content:space-between;
+    padding:0 4vw;
+    height:10px;
+  }
+  .bulb{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--accent-marquee);
+    animation: blink 1.8s infinite ease-in-out;
+    box-shadow:0 0 6px var(--accent-marquee);
+  }
+  .bulb:nth-child(odd){animation-delay:0.9s;}
+  @keyframes blink{
+    0%,100%{opacity:1;}
+    50%{opacity:0.25;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .bulb{animation:none;}
+    *{animation-duration:0.01ms !important;}
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    text-align:center;
+    padding:64px 20px 48px;
+    max-width:760px;
+    margin:0 auto;
+  }
+  header.hero .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--accent-marquee);
+    margin-bottom:18px;
+  }
+  header.hero h1{
+    font-size:clamp(40px, 7vw, 76px);
+    line-height:0.95;
+    color:var(--text-cream);
+    text-shadow:0 0 24px rgba(227,169,76,0.18);
+  }
+  header.hero p{
+    margin-top:18px;
+    font-size:17px;
+    color:var(--text-muted);
+    max-width:520px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  main{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 20px 100px;
+  }
+
+  /* ---------- Section shared ---------- */
+  section{margin-top:64px;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:28px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:14px;
+  }
+  .section-head h2{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:30px;
+    letter-spacing:0.03em;
+    color:var(--text-cream);
+  }
+  .section-head .counter{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--text-muted);
+    white-space:nowrap;
+  }
+  .section-head .counter b{color:var(--accent-marquee);}
+
+  /* ---------- Mood row ---------- */
+  .subhead{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:12px;
+  }
+  .moods{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:26px;
+  }
+  .mood{
+    font-family:'Literata', serif;
+    font-size:14px;
+    padding:10px 16px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--bg-panel-light);
+    color:var(--text-cream);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:border-color 0.15s, transform 0.12s;
+  }
+  .mood:hover{border-color:var(--accent-marquee-dim); transform:translateY(-1px);}
+  .mood.active{
+    border-color:var(--accent-marquee);
+    box-shadow:inset 0 0 0 1px var(--accent-marquee);
+  }
+  .mood .emoji{font-size:16px;}
+
+  /* ---------- Genre chips ---------- */
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:28px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:9px 16px;
+    border-radius:100px;
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    color:var(--text-muted);
+    cursor:pointer;
+    transition:border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .chip:hover{border-color:var(--accent-marquee-dim); color:var(--text-cream);}
+  .chip.active{
+    background:var(--accent-marquee);
+    border-color:var(--accent-marquee);
+    color:var(--bg-void);
+    font-weight:600;
+  }
+
+  .pick-row{display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .pick-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:20px;
+    letter-spacing:0.04em;
+    padding:14px 28px;
+    background:var(--accent-marquee);
+    color:var(--bg-void);
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition:transform 0.12s, box-shadow 0.12s, opacity 0.15s;
+  }
+  .pick-btn:hover:not(:disabled){transform:translateY(-1px); box-shadow:0 6px 18px rgba(227,169,76,0.25);}
+  .pick-btn:active:not(:disabled){transform:translateY(0);}
+  .pick-btn:disabled{opacity:0.35; cursor:not-allowed;}
+  .picking-for{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--text-muted);
+  }
+  .picking-for b{color:var(--accent-marquee);}
+
+  /* ---------- Film reel spinner ---------- */
+  .reel{
+    width:22px; height:22px;
+    border-radius:50%;
+    background:
+      radial-gradient(circle 3px at 50% 15%, var(--bg-void) 98%, transparent) ,
+      radial-gradient(circle 3px at 85% 35%, var(--bg-void) 98%, transparent),
+      radial-gradient(circle 3px at 85% 65%, var(--bg-void) 98%, transparent),
+      radial-gradient(circle 3px at 50% 85%, var(--bg-void) 98%, transparent),
+      radial-gradient(circle 3px at 15% 65%, var(--bg-void) 98%, transparent),
+      radial-gradient(circle 3px at 15% 35%, var(--bg-void) 98%, transparent),
+      var(--bg-void);
+    border:2px solid var(--bg-void);
+    display:none;
+    animation:spin 0.6s linear infinite;
+  }
+  .reel.spinning{display:inline-block;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ---------- Ticket stub ---------- */
+  .stub-wrap{margin-top:30px; min-height:20px;}
+  .stub{
+    position:relative;
+    background:var(--bg-panel);
+    border:1px dashed var(--line);
+    border-radius:10px;
+    padding:26px 28px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:12px;
+    align-items:center;
+    opacity:0;
+    transform:translateY(10px) scale(0.98);
+    animation:reveal 0.4s cubic-bezier(.2,.8,.2,1) forwards;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .stub:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(0,0,0,0.35);}
+  @keyframes reveal{to{opacity:1; transform:translateY(0) scale(1);}}
+  .stub::before, .stub::after{
+    content:"";
+    position:absolute;
+    width:20px; height:20px;
+    background:var(--bg-void);
+    border-radius:50%;
+    top:50%;
+    transform:translateY(-50%);
+  }
+  .stub::before{left:-10px;}
+  .stub::after{right:-10px;}
+  .stub .genre-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--accent-marquee);
+    margin-bottom:6px;
+    display:block;
+  }
+  .stub h3{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:28px;
+    letter-spacing:0.02em;
+    color:var(--text-cream);
+  }
+  .stub .year{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--text-muted);
+    font-size:14px;
+  }
+  .stub .stamp{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--text-muted);
+    border-left:1px dashed var(--line);
+    padding-left:16px;
+    text-align:center;
+  }
+
+  .upsell{
+    margin-top:20px;
+    font-size:14px;
+    color:var(--text-muted);
+    padding:16px 18px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--bg-panel);
+  }
+  .upsell a{color:var(--accent-marquee); cursor:pointer; text-decoration:underline;}
+
+  /* ---------- History strip ---------- */
+  .history{
+    margin-top:22px;
+  }
+  .history-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:10px;
+  }
+  .history-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .history-item{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    padding:6px 10px;
+    border-radius:6px;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    color:var(--text-muted);
+  }
+
+  /* ---------- Premium / VIP zone ---------- */
+  .vip{
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.15) 0 14px, rgba(0,0,0,0) 14px 28px),
+      linear-gradient(180deg, var(--accent-velvet) 0%, #5c1c27 100%);
+    border-radius:14px;
+    padding:36px 32px;
+    position:relative;
+    overflow:hidden;
+  }
+  .vip .section-head{border-bottom-color:rgba(242,234,216,0.2);}
+  .vip .section-head h2{color:var(--text-cream);}
+  .vip-locked{
+    text-align:center;
+    padding:30px 10px 10px;
+  }
+  .vip-locked p{color:rgba(242,234,216,0.85); max-width:440px; margin:12px auto 24px; font-size:15px;}
+  .buy-btn{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:22px;
+    letter-spacing:0.04em;
+    padding:16px 34px;
+    background:var(--text-cream);
+    color:var(--accent-velvet);
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition:transform 0.12s;
+  }
+  .buy-btn:hover{transform:translateY(-1px);}
+  .demo-note{
+    margin-top:14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:rgba(242,234,216,0.55);
+  }
+
+  .chat{
+    display:none;
+    flex-direction:column;
+    gap:14px;
+  }
+  .chat.active{display:flex;}
+  .dev-badge{
+    align-self:flex-start;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:8px 14px;
+    border-radius:100px;
+    background:rgba(242,234,216,0.15);
+    color:var(--text-cream);
+  }
+  .dev-text{
+    color:rgba(242,234,216,0.8);
+    font-size:15px;
+    max-width:460px;
+  }
+  .chat-log{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    max-height:340px;
+    overflow-y:auto;
+    padding-right:4px;
+  }
+  .msg{
+    padding:12px 16px;
+    border-radius:10px;
+    font-size:14.5px;
+    max-width:88%;
+    line-height:1.55;
+    animation:reveal 0.25s ease forwards;
+  }
+  .msg.user{
+    align-self:flex-end;
+    background:rgba(242,234,216,0.12);
+    color:var(--text-cream);
+    border-bottom-right-radius:2px;
+  }
+  .msg.bot{
+    align-self:flex-start;
+    background:rgba(20,18,28,0.35);
+    color:var(--text-cream);
+    border-bottom-left-radius:2px;
+  }
+  .msg.typing{color:rgba(242,234,216,0.55); font-style:italic;}
+  .chat-input-row{
+    display:flex;
+    gap:10px;
+  }
+  .chat-input-row input{
+    flex:1;
+    padding:13px 16px;
+    border-radius:8px;
+    border:1px solid rgba(242,234,216,0.25);
+    background:rgba(20,18,28,0.3);
+    color:var(--text-cream);
+    font-family:'Literata', serif;
+    font-size:15px;
+  }
+  .chat-input-row input::placeholder{color:rgba(242,234,216,0.4);}
+  .chat-input-row input:focus{outline:2px solid var(--accent-marquee); outline-offset:1px;}
+  .chat-input-row button{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:0 20px;
+    border-radius:8px;
+    border:none;
+    background:var(--accent-marquee);
+    color:var(--bg-void);
+    cursor:pointer;
+    font-weight:600;
+  }
+  .chat-input-row button:disabled{opacity:0.4; cursor:not-allowed;}
+  .chat-hints{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chat-hints button{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:7px 12px;
+    border-radius:100px;
+    border:1px solid rgba(242,234,216,0.25);
+    background:transparent;
+    color:rgba(242,234,216,0.75);
+    cursor:pointer;
+  }
+  .chat-hints button:hover{border-color:var(--text-cream); color:var(--text-cream);}
+
+  footer{
+    text-align:center;
+    padding:30px 20px 50px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--text-muted);
+  }
+
+  :focus-visible{outline:2px solid var(--accent-marquee); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div class="marquee-frame">
+  <div class="bulbs" id="bulbs"></div>
+</div>
+
+<header class="hero">
+  <div class="eyebrow">Сеанс начинается</div>
+  <h1 class="display">Что посмотреть<br>сегодня вечером?</h1>
+  <p>Выбери жанр или настроение — и мы вытянем билет с фильмом, которого ещё не было. Пять попыток бесплатно, а в VIP-зале живёт ассистент, который знает всё — от советской классики до новинок этой недели.</p>
+</header>
+
+<main>
+
+  <section id="free-zone">
+    <div class="section-head">
+      <h2 class="display">Бесплатный показ</h2>
+      <div class="counter">Осталось попыток: <b id="uses-left">5</b>/5</div>
+    </div>
+
+    <div class="subhead">Какое настроение сегодня</div>
+    <div class="moods" id="mood-row"></div>
+
+    <div class="subhead">Или выбери жанр вручную</div>
+    <div class="chips" id="genre-chips"></div>
+
+    <div class="pick-row">
+      <button class="pick-btn" id="pick-btn">
+        <span class="reel" id="reel"></span>
+        <span id="pick-btn-label">Вытянуть билет</span>
+      </button>
+      <span class="picking-for" id="picking-for"></span>
+    </div>
+
+    <div class="stub-wrap" id="stub-wrap"></div>
+
+    <div class="history" id="history-block" style="display:none;">
+      <div class="history-title">Уже смотрели по этому жанру</div>
+      <div class="history-list" id="history-list"></div>
+    </div>
+  </section>
+
+  <section class="vip">
+    <div class="section-head">
+      <h2 class="display">VIP-зал · Премиум</h2>
+      <div class="counter" id="vip-status">закрыт</div>
+    </div>
+
+    <div id="vip-locked" class="vip-locked">
+      <p>В VIP-зале — личный киноассистент. Спроси его про старые советские комедии, свежие новинки или «что посмотреть, если грустно» — он подберёт с пояснением, почему.</p>
+      <button class="buy-btn" id="buy-btn">Открыть VIP за 149 ₽</button>
+      <div class="demo-note">Демо-режим: реальная оплата подключается через платёжный шлюз (например, ЮKassa) — здесь кнопка сразу открывает доступ для показа механики.</div>
+    </div>
+
+    <div class="chat" id="chat">
+      <div class="dev-badge">🚧 В разработке</div>
+      <p class="dev-text">AI-ассистент для подбора фильмов скоро появится здесь. Пока мы тестируем его отдельно, чтобы всё было безопасно и без сюрпризов.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>Вечерний сеанс · демонстрационный проект</footer>
+
+<script>
+(function(){
+
+  // ---------- data ----------
+  const CATALOG = {
+    "Ужасы": [
+      {t:"Тихое место", y:2018}, {t:"Синистер", y:2012}, {t:"Заклятие", y:2013},
+      {t:"Реинкарнация", y:2018}, {t:"Оно", y:2017}, {t:"Ведьма из Блэр", y:1999},
+      {t:"Птицы", y:1963}, {t:"Психо", y:1960}, {t:"Реаниматор", y:1985},
+      {t:"Полтергейст", y:1982}, {t:"Омен", y:1976}, {t:"Ребёнок Розмари", y:1968}
+    ],
+    "Комедии": [
+      {t:"Иван Васильевич меняет профессию", y:1973}, {t:"Кавказская пленница", y:1966},
+      {t:"Бриллиантовая рука", y:1968}, {t:"Джентльмены удачи", y:1971},
+      {t:"Операция «Ы»", y:1965}, {t:"Любовь и голуби", y:1984},
+      {t:"Афоня", y:1975}, {t:"Ирония судьбы, или С лёгким паром!", y:1975},
+      {t:"Полосатый рейс", y:1961}, {t:"Три плюс два", y:1963},
+      {t:"Двенадцать стульев", y:1971}, {t:"Гараж", y:1979}
+    ],
+    "Драмы": [
+      {t:"Побег из Шоушенка", y:1994}, {t:"Зелёная миля", y:1999},
+      {t:"Форрест Гамп", y:1994}, {t:"Список Шиндлера", y:1993},
+      {t:"Достучаться до небес", y:1997}, {t:"Аритмия", y:2017},
+      {t:"Реквием по мечте", y:2000}, {t:"Игры разума", y:2001},
+      {t:"Летят журавли", y:1957}, {t:"Калина красная", y:1974},
+      {t:"Курьер", y:1986}, {t:"Нелюбовь", y:2017}
+    ],
+    "Фантастика": [
+      {t:"Интерстеллар", y:2014}, {t:"Матрица", y:1999},
+      {t:"Прибытие", y:2016}, {t:"Марсианин", y:2015},
+      {t:"Дюна", y:2021}, {t:"Начало", y:2010},
+      {t:"Бегущий по лезвию 2049", y:2017}, {t:"Люди в чёрном", y:1997},
+      {t:"Гостья из будущего", y:1985}, {t:"Кин-дза-дза!", y:1986},
+      {t:"Солярис", y:1972}, {t:"Пятый элемент", y:1997}
+    ],
+    "Боевики": [
+      {t:"Джон Уик", y:2014}, {t:"Безумный Макс: Дорога ярости", y:2015},
+      {t:"Крепкий орешек", y:1988}, {t:"Терминатор 2: Судный день", y:1991},
+      {t:"Гладиатор", y:2000}, {t:"Брат 2", y:2000},
+      {t:"Миссия невыполнима: Последствия", y:2018}, {t:"300 спартанцев", y:2006},
+      {t:"Пираты Карибского моря", y:2003}, {t:"Крестный отец", y:1972},
+      {t:"Убить Билла", y:2003}, {t:"Ронин", y:1998}
+    ],
+    "Семейное": [
+      {t:"История игрушек", y:1995}, {t:"Головоломка", y:2015},
+      {t:"Как приручить дракона", y:2010}, {t:"Тайна Коко", y:2017},
+      {t:"Зверополис", y:2016}, {t:"Ёжик в тумане", y:1975},
+      {t:"Простоквашино", y:1978}, {t:"Мадагаскар", y:2005},
+      {t:"Приключения Электроника", y:1979}, {t:"Один дома", y:1990},
+      {t:"Ну, погоди!", y:1969}, {t:"Шрэк", y:2001}
+    ],
+    "Мелодрамы": [
+      {t:"Москва слезам не верит", y:1980}, {t:"Служебный роман", y:1977},
+      {t:"Вокзал для двоих", y:1982}, {t:"Ла-Ла Ленд", y:2016},
+      {t:"Дневник памяти", y:2004}, {t:"Реальная любовь", y:2003},
+      {t:"Дом у озера", y:2006}, {t:"Титаник", y:1997},
+      {t:"Осенний марафон", y:1979}, {t:"Жестокий романс", y:1984},
+      {t:"Ромашка, часики", y:2012}, {t:"Прежде чем я усну", y:2014}
+    ],
+    "Триллеры": [
+      {t:"Семь", y:1995}, {t:"Молчание ягнят", y:1991},
+      {t:"Джокер", y:2019}, {t:"Исчезнувшая", y:2014},
+      {t:"Остров проклятых", y:2010}, {t:"Игра", y:1997},
+      {t:"Олдбой", y:2003}, {t:"Психопат", y:2013},
+      {t:"Иностранец", y:2017}, {t:"Начало смерти", y:2005},
+      {t:"Помни", y:2000}, {t:"Господин Никто", y:2009}
+    ]
+  };
+  const GENRES = Object.keys(CATALOG);
+
+  const MOODS = [
+    { key:"sad", label:"Хочу погрустить", emoji:"🌧️", genres:["Драмы","Мелодрамы"] },
+    { key:"laugh", label:"Хочу поржать", emoji:"😂", genres:["Комедии"] },
+    { key:"thrill", label:"Пощекотать нервы", emoji:"😱", genres:["Ужасы","Триллеры"] },
+    { key:"think", label:"Хочу подумать", emoji:"🤔", genres:["Фантастика","Драмы"] },
+    { key:"family", label:"Вечер с семьёй", emoji:"🏠", genres:["Семейное"] },
+    { key:"adrenaline", label:"Экшн и адреналин", emoji:"💥", genres:["Боевики"] }
+  ];
+
+  // ---------- state ----------
+  let state = { usesLeft: 5, isPremium: false, history: {} };
+  let selectedGenre = GENRES[0];
+  let selectedMood = null;
+  let sending = false;
+
+  const STORAGE_KEY = 'vecherniy-seans-state';
+
+  async function loadState(){
+    try{
+      const res = await window.storage.get(STORAGE_KEY, false);
+      if(res && res.value){
+        const loaded = JSON.parse(res.value);
+        state = Object.assign({usesLeft:5, isPremium:false, history:{}}, loaded);
+      }
+    }catch(e){ /* no saved state yet — defaults stand */ }
+    renderCounter();
+    renderVipStatus();
+    renderHistory();
+  }
+  async function saveState(){
+    try{
+      await window.storage.set(STORAGE_KEY, JSON.stringify(state), false);
+    }catch(e){ console.error('storage error', e); }
+  }
+
+  // ---------- bulbs ----------
+  const bulbsEl = document.getElementById('bulbs');
+  for(let i=0;i<24;i++){
+    const b = document.createElement('div');
+    b.className = 'bulb';
+    bulbsEl.appendChild(b);
+  }
+
+  // ---------- mood row ----------
+  const moodRow = document.getElementById('mood-row');
+  const pickingForEl = document.getElementById('picking-for');
+
+  MOODS.forEach(m => {
+    const btn = document.createElement('button');
+    btn.className = 'mood';
+    btn.innerHTML = `<span class="emoji">${m.emoji}</span><span>${m.label}</span>`;
+    btn.addEventListener('click', () => {
+      selectedMood = (selectedMood === m.key) ? null : m.key;
+      document.querySelectorAll('.mood').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      if(selectedMood){
+        btn.classList.add('active');
+        pickingForEl.innerHTML = 'Подбираем под настроение: <b>' + m.label.toLowerCase() + '</b>';
+      } else {
+        pickingForEl.textContent = '';
+        document.querySelector('.chip[data-genre="' + GENRES[0] + '"]').classList.add('active');
+        selectedGenre = GENRES[0];
+      }
+      renderHistory();
+    });
+    moodRow.appendChild(btn);
+  });
+
+  // ---------- genre chips ----------
+  const chipsEl = document.getElementById('genre-chips');
+  GENRES.forEach((g, i) => {
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (i===0 ? ' active' : '');
+    chip.textContent = g;
+    chip.dataset.genre = g;
+    chip.addEventListener('click', () => {
+      selectedGenre = g;
+      selectedMood = null;
+      pickingForEl.textContent = '';
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.mood').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      renderHistory();
+    });
+    chipsEl.appendChild(chip);
+  });
+
+  function currentPool(){
+    if(selectedMood){
+      const mood = MOODS.find(m => m.key === selectedMood);
+      let pool = [];
+      mood.genres.forEach(g => pool = pool.concat(CATALOG[g].map(m2 => Object.assign({genre:g}, m2))));
+      return { pool, key: 'mood:' + mood.key, label: mood.label };
+    }
+    const pool = CATALOG[selectedGenre].map(m2 => Object.assign({genre:selectedGenre}, m2));
+    return { pool, key: 'genre:' + selectedGenre, label: selectedGenre };
+  }
+
+  // ---------- free pick ----------
+  const pickBtn = document.getElementById('pick-btn');
+  const pickLabel = document.getElementById('pick-btn-label');
+  const reel = document.getElementById('reel');
+  const stubWrap = document.getElementById('stub-wrap');
+  const usesLeftEl = document.getElementById('uses-left');
+
+  function renderCounter(){
+    usesLeftEl.textContent = Math.max(state.usesLeft, 0);
+    pickBtn.disabled = state.usesLeft <= 0 && !state.isPremium;
+  }
+
+  pickBtn.addEventListener('click', async () => {
+    if(state.usesLeft <= 0){
+      showUpsell();
+      return;
+    }
+    reel.classList.add('spinning');
+    pickLabel.textContent = 'Крутим плёнку…';
+    pickBtn.disabled = true;
+
+    await new Promise(r => setTimeout(r, 650));
+
+    const { pool, key, label } = currentPool();
+    if(!state.history[key]) state.history[key] = [];
+    let available = pool.filter(m => !state.history[key].includes(m.t));
+    if(available.length === 0){
+      state.history[key] = [];
+      available = pool;
+    }
+    const movie = available[Math.floor(Math.random() * available.length)];
+    state.history[key].push(movie.t);
+
+    reel.classList.remove('spinning');
+    pickLabel.textContent = 'Вытянуть билет';
+    state.usesLeft -= 1;
+    renderCounter();
+    renderHistory();
+    saveState();
+
+    renderStub(movie, label);
+
+    if(state.usesLeft <= 0 && !state.isPremium){
+      setTimeout(showUpsell, 300);
+    }
+  });
+
+  function renderStub(movie, genreLabel){
+    stubWrap.innerHTML = '';
+    const stub = document.createElement('div');
+    stub.className = 'stub';
+    stub.innerHTML = `
+      <div>
+        <span class="genre-tag">${genreLabel}</span>
+        <h3>${movie.t}</h3>
+      </div>
+      <div class="stamp">
+        <div class="year">${movie.y}</div>
+        <div>БИЛЕТ<br>ДЕЙСТВИТЕЛЕН<br>СЕГОДНЯ</div>
+      </div>
+    `;
+    stubWrap.appendChild(stub);
+  }
+
+  function showUpsell(){
+    const note = document.createElement('div');
+    note.className = 'upsell';
+    note.innerHTML = 'Бесплатные попытки закончились. <a id="scroll-vip">Загляни в VIP-зал</a> — там ассистент подберёт фильм под настроение без ограничений.';
+    stubWrap.appendChild(note);
+    document.getElementById('scroll-vip').addEventListener('click', () => {
+      document.querySelector('.vip').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+
+  // ---------- history strip ----------
+  const historyBlock = document.getElementById('history-block');
+  const historyList = document.getElementById('history-list');
+
+  function renderHistory(){
+    const { key } = currentPool();
+    const seen = (state.history && state.history[key]) || [];
+    historyList.innerHTML = '';
+    if(seen.length === 0){
+      historyBlock.style.display = 'none';
+      return;
+    }
+    historyBlock.style.display = '';
+    seen.forEach(title => {
+      const item = document.createElement('span');
+      item.className = 'history-item';
+      item.textContent = title;
+      historyList.appendChild(item);
+    });
+  }
+
+  // ---------- premium unlock ----------
+  const buyBtn = document.getElementById('buy-btn');
+  const vipLocked = document.getElementById('vip-locked');
+  const chatEl = document.getElementById('chat');
+  const vipStatus = document.getElementById('vip-status');
+
+  function renderVipStatus(){
+    if(state.isPremium){
+      vipStatus.innerHTML = 'открыт ✓';
+      vipLocked.style.display = 'none';
+      chatEl.classList.add('active');
+      renderCounter();
+    } else {
+      vipStatus.textContent = 'закрыт';
+      vipLocked.style.display = '';
+      chatEl.classList.remove('active');
+    }
+  }
+
+  buyBtn.addEventListener('click', async () => {
+    state.isPremium = true;
+    await saveState();
+    renderVipStatus();
+  });
+
+  loadState();
+})();
+</script>
+
+</body>
+</html>
